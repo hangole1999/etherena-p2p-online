@@ -1,0 +1,22 @@
+{
+  "name": "etherena-p2p-online",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.22 <25"
+  },
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5294"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vite": "8.3.5",
+    "wrangler": "4.160.0",
+    "ws": "8.22.1"
+  }
+}

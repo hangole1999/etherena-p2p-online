@@ -1,0 +1,39 @@
+/* JAMMIT navigation styling. */
+body .hshare-dialog {
+ --hshare-bg:#07392f;--hshare-fg:#fff1d0;--hshare-muted:#bfd0bf;
+ --hshare-line:#56836b;--hshare-accent:#d5f048;
+}
+body .hshare-dialog .hshare-head>div { min-width:0; }
+body .hshare-dialog .hshare-product { display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;line-height:1.45; }
+body .hshare-dialog .hshare-product:before { content:"";display:block;flex:none;width:114px;height:38px;background:url('/jammit-brand/wordmark-v1.webp') center/contain no-repeat; }
+body .hshare-dialog .hshare-channels :is(button,a) { background:#104236; }
+body .hshare-dialog :is(button,a[data-channel]):hover { background:#205a47;border-color:#e0b65a; }
+body .hshare-dialog .hshare-close { flex:none; }
+body .hshare-dialog .hshare-formats button { min-height:44px;font-size:14px; }
+/* SDK styles are loaded on demand. Specificity, rather than insertion timing, owns the theme. */
+html body dialog.jammit-account-dialog[data-game][data-game] {
+ --ja-bg:#07392f;--ja-panel:#104236;--ja-ink:#fff1d0;--ja-muted:#bfd0bf;
+ --ja-accent:#d5f048;--ja-on-accent:#173b28;--ja-line:#56836b;--ja-focus:#e0b65a;
+ color-scheme:dark;border-radius:12px;
+}
+body dialog.jammit-account-dialog[data-game] .jammit-account-header { background:#07392f;border-color:#56836b;color:#fff1d0;gap:16px;align-items:flex-start; }
+body dialog.jammit-account-dialog[data-game] .jammit-account-header>div { min-width:0; }
+body dialog.jammit-account-dialog[data-game] .jammit-account-header p { width:126px;height:42px;max-width:100%;font-size:0;line-height:0;margin:0 0 10px;background:url('/jammit-brand/wordmark-v1.webp') left center/contain no-repeat; }
+body dialog.jammit-account-dialog[data-game] .jammit-account-header h2 { color:#fff1d0;font-size:23px;line-height:1.35; }
+body dialog.jammit-account-dialog[data-game] .jammit-account-close { flex:none;color:#fff1d0;background:#104236;border-color:#56836b; }
+/* Quiet places keep light reading surfaces; their shared identity stays in the header. */
+html body dialog.jammit-account-dialog[data-game][data-game="little-eternity"],
+html body dialog.jammit-account-dialog[data-game][data-game="bulgusa-temple"] {
+ --ja-bg:#f7f5eb;--ja-panel:#fffdf6;--ja-ink:#243d31;--ja-muted:#56665b;
+ --ja-accent:#326849;--ja-on-accent:#fff;--ja-line:#c9d3c3;--ja-focus:#397852;color-scheme:light;
+}
+@media(max-width:360px) { body dialog.jammit-account-dialog[data-game] .jammit-account-header h2 { font-size:21px; } }
+@media(prefers-reduced-motion:reduce) { body .hshare-dialog *,body dialog.jammit-account-dialog[data-game] * { transition:none!important;animation:none!important; } }
+@media(forced-colors:active) { body dialog.jammit-account-dialog[data-game] .jammit-account-header p { background:none;font-size:14px;line-height:1.4;height:auto;width:auto; } body .hshare-dialog .hshare-product:before { display:none; } }
+/* Existing product image viewers retain fit/zoom/scroll geometry. */
+body dialog[class*="share"][class*="viewer"],
+body dialog[class*="share"][class*="viewer"] button,
+body dialog[class*="share"][class*="viewer"] [class*="tools"] {
+ background:#07392f;color:#fff1d0;border-color:#56836b;
+}
+body dialog[class*="share"][class*="viewer"] :focus-visible { outline-color:#e0b65a; }

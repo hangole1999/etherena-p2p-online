@@ -1,0 +1,19 @@
+/* Product-specific colours and spacing. */
+:root {
+  --hselect-bg: #080b16;
+  --hselect-panel: #101b36;
+  --hselect-fg: #f0f5ff;
+  --hselect-muted: #aab8d4;
+  --hselect-border: #5279b9;
+  --hselect-accent: #8ab9ff;
+  --hselect-hover: #203a68;
+  --hselect-radius: 3px;
+  --hselect-font: inherit;
+  --hselect-height: 48px;
+}
+
+/* Fighter pickers span the portrait grid just like their original model. */
+.field-row:has(.portrait) .hselect { grid-column:1 / -1; width:100%; min-width:0; }
+
+/* A closing top-layer panel must not intercept the next action during its fade. */
+.hselect-panel:not([data-open]) { pointer-events:none; }

@@ -1,0 +1,44 @@
+/* Responsive arena: two thumbs, readable fields, no browser zoom lock. */
+@media(max-width:1000px),(pointer:coarse){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+ :is(input,select,textarea),.chat-compose textarea{font-size:16px}
+ .site-header{min-height:52px;padding:4px 12px;gap:8px;flex-wrap:wrap}.site-header nav{flex-wrap:wrap;max-width:100%}.site-header button{min-height:44px;padding:10px}.identity{gap:8px;min-width:0}.identity h1{font-size:14px;white-space:nowrap}
+ main{padding:0 8px}.arcade,.play-focus .arcade{width:100%}.screen{aspect-ratio:8/5}
+ .screen:has(.settings:not([hidden])){height:clamp(320px,calc(var(--app-height,100dvh) - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),660px)}
+ .settings{padding:16px}.settings>h2{font-size:20px;margin:0 0 12px;padding:0 0 12px}.settings>#setup-close{top:8px;right:12px;min-height:44px;font-size:11px;max-width:126px;padding:9px}.settings:has(#setup-close:not([hidden]))>h2{padding-right:126px;min-height:44px}
+ .menu-body{display:flex;flex-direction:column;gap:16px;min-height:0}.menu-rail{display:block;border:0;padding:0}#menu-art,.menu-caption{display:none}.setup-tabs{display:flex;flex-direction:row;gap:0;border-bottom:1px solid #373149}.setup-tabs button{flex:1;min-height:44px;padding:10px 4px;font-size:14px;text-align:center;border:0;border-bottom:2px solid transparent}.setup-tabs button[aria-selected=true]{border-left:0;border-bottom-color:#ccbaef;background:#211b37}
+ .menu-options{padding:0 3px 6px 0;min-height:0;touch-action:pan-y pinch-zoom}.match-settings{gap:10px}.field-row{gap:12px}.field{margin-bottom:6px}.portrait{width:40px;height:30px}.field-row:has(.portrait) .field{grid-template-columns:40px 1fr;gap:4px}.field-row:has(.portrait) label{font-size:11px}.field-row:has(.portrait) select{font-size:16px;min-width:0}.settings select,.settings input{min-height:44px}.mode-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px}.mode-options label{font-size:12px;min-height:44px}.mode-options input{width:18px;height:18px;min-height:18px}.setup-panel button,#setup-leave{min-height:44px}.setup-panel .help{font-size:12px}.setup-panel form{margin:16px 0;padding-top:16px}
+ .topline{order:-1;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px;border-top:0;border-bottom:1px solid #3d374c}.game-status{gap:3px;font-size:12px}#connection{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.game-tools{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;width:100%}.game-tools button,.game-tools #chat-toggle{min-height:44px;padding:9px 3px;font-size:12px;white-space:nowrap}
+ .touch{display:grid;grid-template-columns:minmax(96px,38fr) minmax(0,62fr);gap:12px;padding:12px}.touch .touch-move{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-self:stretch}.touch .touch-move button{font-size:25px;min-height:100px;background:#1f1b2d;border-color:#6e607f}.touch .touch-combat{display:flex;flex-direction:column;gap:10px}.touch .touch-utility{display:grid;grid-template-columns:1fr 1fr;gap:6px}.touch .touch-attacks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.touch button{min-width:0;min-height:46px;font-size:13px;padding:9px 3px;border-color:#4e425e;background:#15101f}.touch-utility button{background:#292038;font-weight:600}.touch button.active,.touch .touch-move button.active{background:#d7c9ee;color:#181122;border-color:#efe3ff}
+ .menu-visible .touch{display:none}#game{touch-action:pan-y pinch-zoom}
+ .room-chat{left:8px;bottom:8px;width:min(380px,calc(100% - 16px));max-width:none}.chat-header{display:none}.room-chat #chat-content{max-height:calc(62.5vw - 28px);overflow:auto;padding:10px}.chat-compose textarea,.chat-compose button{height:44px;min-height:44px}.chat-compose button{font-size:12px;padding:10px}#chat-log{max-height:70px}.chat-message{padding:6px 0}.chat-message p{font-size:12px}.chat-state,#chat-hint{display:none}.chat-state[data-warning=true]{display:block}.chat-foot{font-size:10px}.chat-privacy{display:block;font-size:10px;margin-top:6px}.room-chat #chat-error{font-size:12px}#chat-feed{font-size:11px;max-width:100%}
+ .keyboard-open .room-chat.chat-open{position:fixed;z-index:40;left:calc(8px + env(safe-area-inset-left));bottom:calc(var(--keyboard-inset,0px) + 8px);width:min(420px,calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)))}.keyboard-open .room-chat #chat-content{max-height:calc(var(--visible-height,100dvh) - 24px)}
+ #pause-menu{padding:14px;gap:8px}#pause-menu h2{font-size:17px;margin-bottom:4px}#pause-menu button{min-height:44px}
+ .online-lobby{top:8px;left:8px;width:min(310px,calc(100% - 16px));padding:12px}.online-lobby p{font-size:12px;margin:8px 0}.lobby-help{display:none}.lobby-actions{gap:8px;margin-top:10px}.lobby-actions button,#lobby-copy,#lobby-send{min-height:44px;font-size:12px}#invite-bar{margin:8px 0}
+ #overlay.result{bottom:12px;padding:14px;gap:8px;width:min(260px,calc(100% - 24px))}#overlay.result h2{font-size:20px}#overlay.result p{font-size:11px}#overlay.result button{font-size:12px;min-height:44px}
+ #help-dialog{max-height:calc(var(--app-height,100dvh) - 24px);padding:16px}#help-dialog .controls-content{display:block}#help-dialog .controls-content table{width:100%;font-size:12px}footer{font-size:11px;padding:0 12px 12px}
+}
+/* Preserve the game title and utilities on narrow phones without page overflow. */
+@media(max-width:420px){
+ .identity>.portal,.identity>span{display:none}
+ .site-header nav{margin-left:auto}
+}
+@media(max-width:1000px),(pointer:coarse){
+ .topline{padding:8px;gap:6px}
+ .game-status{flex-direction:row;align-items:center;gap:8px}
+ .game-status strong{flex:none;max-width:45%}
+ #connection{flex:1;min-width:0}
+ .touch{grid-template-columns:minmax(96px,32fr) minmax(0,68fr);padding:8px;gap:8px}
+ .touch .touch-combat{gap:6px}
+ .touch button{min-height:44px;padding:8px 3px}
+ .touch .touch-attacks button{font-size:12px;padding-inline:0}
+ .field-row .hselect>.hselect-trigger{padding-inline:10px;gap:6px}
+}
+@media(orientation:landscape) and (max-height:600px) and (max-width:1000px){
+ .match-active:not(.menu-visible) .site-header,.match-active:not(.menu-visible) footer{display:none}.match-active:not(.menu-visible) main{padding:4px 6px}
+ .match-active:not(.menu-visible) .arcade{height:calc(var(--app-height,100dvh) - 10px - env(safe-area-inset-bottom));display:grid;grid-template-columns:104px minmax(0,1fr) 160px;grid-template-rows:56px minmax(0,1fr);overflow:hidden}
+ .match-active:not(.menu-visible) .topline{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);align-items:center;padding:6px 8px;gap:12px}.match-active:not(.menu-visible) .game-status{flex-direction:column;align-items:stretch;gap:3px}.match-active:not(.menu-visible) .game-status strong{max-width:100%}.match-active:not(.menu-visible) .screen{grid-column:2;grid-row:2;align-self:center;justify-self:center;width:100%;max-width:calc((var(--app-height,100dvh) - 68px)*1.6)}
+ .match-active:not(.menu-visible) .touch{display:contents}.match-active:not(.menu-visible) .touch .touch-move{grid-column:1;grid-row:2;align-self:center;height:100px;margin:0 6px;gap:4px}.match-active:not(.menu-visible) .touch .touch-move button{min-height:64px;font-size:24px}.match-active:not(.menu-visible) .touch .touch-combat{grid-column:3;grid-row:2;align-self:center;gap:6px;padding:8px}.match-active:not(.menu-visible) .touch .touch-attacks{grid-template-columns:repeat(2,minmax(0,1fr))}.match-active:not(.menu-visible) .touch button{min-height:44px;font-size:12px}
+ .menu-visible .screen:has(.settings:not([hidden])){height:calc(var(--app-height,100dvh) - 70px);min-height:240px}.settings{padding:10px 14px}.settings>h2{font-size:18px;margin-bottom:8px;padding-bottom:8px}.menu-body{flex-direction:row;gap:16px}.menu-rail{width:116px;flex:none}.setup-tabs{flex-direction:column;border:0}.setup-tabs button{text-align:left;min-height:44px;padding:10px;border:0;border-left:2px solid transparent}.setup-tabs button[aria-selected=true]{border-bottom:0;border-left:2px solid #ccbaef}.menu-options{flex:1}.portrait{display:none}.field-row:has(.portrait) .field{display:block}.field-row:has(.portrait) label{margin-bottom:7px}.field-row:has(.portrait) select{width:100%}.settings>#setup-close{top:5px;right:10px;min-height:44px}.room-chat #chat-content{max-height:calc(var(--app-height,100dvh) - 100px)}#chat-log{max-height:55px}#pause-menu{padding:12px;gap:6px}#pause-menu h2{font-size:16px;margin:0}
+}
